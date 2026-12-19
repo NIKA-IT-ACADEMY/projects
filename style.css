@@ -1,0 +1,27 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+header {
+  height: 100px;
+  background-color: rgb(27, 66, 221);
+}
+
+main {
+  flex-grow: 1;
+  background-color: blueviolet;
+}
+
+footer {
+  height: 150px;
+  background-color: brown;
+}
