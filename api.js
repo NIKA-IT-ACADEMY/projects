@@ -1,13 +1,23 @@
-const API_KEY = "89c5d3e5-260e-445b-8c80-f7368f0f6968";
+const API_KEY = "1fc695d5-8f7c-4b76-808c-ed1e5e06c1ad";
 
 export async function getData(url) {
-  const resp = await fetch(url, {
-    method: "GET",
-    headers: {
-      "X-STEP-KEY": API_KEY,
-      "Content-Type": "application/json",
-    },
-  });
+  try {
+    const resp = await fetch(url, {
+      method: "GET",
+      headers: {
+        "X-STEP-KEY": API_KEY,
+        "Content-Type": "application/json",
+      },
+    });
 
-  return resp.json();
+    console.log(resp);
+
+    if (!resp.ok) {
+      throw new Error(`შეცდომა: ${resp.status}`);
+    }
+
+    return resp.json();
+  } catch (error) {
+    console.log("დაფიქსირდა შეცდომა getData ფუნქციაში", error);
+  }
 }
