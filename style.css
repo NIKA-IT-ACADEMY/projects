@@ -43,10 +43,18 @@ footer {
   height: 420px;
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 10px;
   padding: 1rem;
   box-shadow: 0 0 10px grey;
   border-radius: 0.5rem;
+  text-align: center;
+  transition: all 0.25s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px grey;
 }
 
 .card img {
@@ -58,8 +66,177 @@ footer {
 
 .card button {
   margin-top: auto;
+  width: 120px;
   height: 30px;
-  background-image: linear-gradient(90deg, rgb(162, 186, 162), green);
+  background-image: linear-gradient(
+    90deg,
+    rgb(162, 186, 162),
+    rgb(15, 223, 15)
+  );
   border: none;
   border-radius: 0.25rem;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-weight: 700;
+}
+
+.card button:hover {
+  color: red;
+}
+
+.card a {
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: black;
+}
+
+.card a:hover {
+  color: red;
+}
+
+.card p {
+  color: rgb(63, 63, 63);
+}
+
+.card span {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: red;
+}
+
+.back {
+  font-family: "Segoe UI", sans-serif;
+  display: inline-block;
+  margin: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 0.25rem;
+  box-shadow: 0 0 5px grey;
+  text-decoration: none;
+  font-weight: 700;
+  color: black;
+}
+
+.back:hover {
+  color: red;
+}
+
+.details {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.details h1 {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.detailsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  box-shadow: 0 0 10px grey;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.detailsContainer > * {
+  flex: 1 1 400px;
+  min-width: 0;
+  padding: 2rem;
+}
+
+.detailsContainer img {
+  height: 420px;
+  padding: 0;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.info h2 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+}
+
+.info p {
+  line-height: 1.6;
+  color: rgb(63, 63, 63);
+}
+
+.info span {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: red;
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 25px;
+  padding: 1rem 0;
+  border-top: 1px solid lightgrey;
+  border-bottom: 1px solid lightgrey;
+}
+
+.features p {
+  font-weight: 700;
+}
+
+.detailsContainer ul,
+.detailsContainer ol {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  list-style: none;
+  line-height: 1.5;
+}
+
+.detailsContainer ul {
+  background-color: rgb(235, 245, 235);
+}
+
+.detailsContainer ul::before,
+.detailsContainer ol::before {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.detailsContainer ul::before {
+  content: "ინგრედიენტები";
+}
+
+.detailsContainer ol::before {
+  content: "მომზადების წესი";
+}
+
+.detailsContainer ol {
+  counter-reset: step;
+}
+
+.detailsContainer ol li {
+  display: flex;
+  gap: 15px;
+  counter-increment: step;
+}
+
+.detailsContainer ol li::before {
+  content: counter(step);
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  background-image: linear-gradient(
+    90deg,
+    rgb(162, 186, 162),
+    rgb(15, 223, 15)
+  );
+  text-align: center;
+  font-weight: 700;
 }

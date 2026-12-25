@@ -27,7 +27,7 @@ function showProducts(arr) {
     desc.textContent = el.description;
 
     const price = document.createElement("span");
-    price.textContent = el.price;
+    price.textContent = el.price + " ₾";
 
     const btn = document.createElement("button");
     btn.textContent = "Add To Cart";
