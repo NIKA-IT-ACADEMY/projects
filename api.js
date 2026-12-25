@@ -10,8 +10,6 @@ export async function getData(url) {
       },
     });
 
-    console.log(resp);
-
     if (!resp.ok) {
       throw new Error(`შეცდომა: ${resp.status}`);
     }

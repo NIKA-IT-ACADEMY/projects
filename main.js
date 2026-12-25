@@ -21,7 +21,7 @@ function showProducts(arr) {
 
     const title = document.createElement("a");
     title.textContent = el.name;
-    title.href = `details.html`;
+    title.href = `details.html?id=${el.id}`;
 
     const desc = document.createElement("p");
     desc.textContent = el.description;
