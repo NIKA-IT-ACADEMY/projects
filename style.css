@@ -68,7 +68,7 @@ footer {
 
 .card button,
 .info button {
-  margin-top: auto;
+  
   width: 120px;
   height: 30px;
   background-image: linear-gradient(
@@ -107,6 +107,7 @@ footer {
   font-size: 1.5rem;
   font-weight: 700;
   color: red;
+  margin-top: auto;
 }
 
 .back {
