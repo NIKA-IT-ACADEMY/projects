@@ -17,6 +17,8 @@ header {
 
 main {
   flex-grow: 1;
+  display: flex;
+  padding: 1rem;
 }
 
 footer {
@@ -64,7 +66,8 @@ footer {
   border-radius: 0.5rem;
 }
 
-.card button {
+.card button,
+.info button {
   margin-top: auto;
   width: 120px;
   height: 30px;
@@ -80,7 +83,8 @@ footer {
   font-weight: 700;
 }
 
-.card button:hover {
+.card button:hover,
+.info button:hover {
   color: red;
 }
 
@@ -126,6 +130,7 @@ footer {
   margin: 0 auto;
   padding: 1rem;
   font-family: "Segoe UI", sans-serif;
+  line-height: 1.6;
 }
 
 .details h1 {
@@ -136,20 +141,20 @@ footer {
 .detailsContainer {
   display: flex;
   flex-wrap: wrap;
-  box-shadow: 0 0 10px grey;
-  border-radius: 0.5rem;
-  overflow: hidden;
+  gap: 2rem;
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 40px lightgrey;
 }
 
 .detailsContainer > * {
   flex: 1 1 400px;
   min-width: 0;
-  padding: 2rem;
+  border-radius: 1rem;
 }
 
 .detailsContainer img {
   height: 420px;
-  padding: 0;
   object-fit: cover;
 }
 
@@ -157,17 +162,12 @@ footer {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 20px;
+  gap: 1.5rem;
 }
 
 .info h2 {
-  font-size: 2.5rem;
+  font-size: 3rem;
   line-height: 1.1;
-}
-
-.info p {
-  line-height: 1.6;
-  color: rgb(63, 63, 63);
 }
 
 .info span {
@@ -176,67 +176,144 @@ footer {
   color: red;
 }
 
+.info button {
+  margin-top: 0;
+  width: 160px;
+  height: 45px;
+  font-size: 1rem;
+}
+
 .features {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 25px;
-  padding: 1rem 0;
-  border-top: 1px solid lightgrey;
-  border-bottom: 1px solid lightgrey;
+  gap: 1rem 1.5rem;
 }
 
 .features p {
+  padding-left: 0.75rem;
+  border-left: 3px solid rgb(15, 223, 15);
   font-weight: 700;
 }
 
 .detailsContainer ul,
 .detailsContainer ol {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-  list-style: none;
-  line-height: 1.5;
-}
-
-.detailsContainer ul {
+  padding: 1.5rem 1.5rem 1.5rem 3rem;
   background-color: rgb(235, 245, 235);
 }
 
 .detailsContainer ul::before,
 .detailsContainer ol::before {
+  content: "ინგრედიენტები";
+  margin-left: -1.5rem;
   font-size: 1.5rem;
   font-weight: 700;
-}
-
-.detailsContainer ul::before {
-  content: "ინგრედიენტები";
 }
 
 .detailsContainer ol::before {
   content: "მომზადების წესი";
 }
 
-.detailsContainer ol {
-  counter-reset: step;
+.detailsContainer li {
+  margin-top: 0.5rem;
 }
 
-.detailsContainer ol li {
-  display: flex;
-  gap: 15px;
-  counter-increment: step;
-}
-
-.detailsContainer ol li::before {
-  content: counter(step);
-  flex-shrink: 0;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
-  background-image: linear-gradient(
-    90deg,
-    rgb(162, 186, 162),
-    rgb(15, 223, 15)
-  );
-  text-align: center;
+.detailsContainer li::marker {
   font-weight: 700;
+  color: green;
+}
+
+.takeSelect {
+  padding: 0.5rem;
+}
+
+.pages {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.pages button {
+  height: 30px;
+  width: 100px;
+}
+
+.pages span {
+ font-weight: 700;
+ font-size: 1.5rem;
+  height: 30px;
+  width: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+aside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 200px;
+}
+
+aside h2 {
+  margin-block: 2rem;
+}
+
+aside form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: start;
+  gap: 10px;
+}
+
+aside select, aside button, aside input {
+  height: 30px;
+  width: 100%;
+}
+
+aside div {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+
+.sign {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.sign form {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin: 1rem;
+}
+
+.sign input {
+  width: 100%;
+  height: 30px;
+}
+
+.sign button {
+  width: 120px;
+  height: 30px;
+}
+
+.sign .msg {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: red;
 }

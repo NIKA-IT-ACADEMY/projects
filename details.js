@@ -45,7 +45,10 @@ function showDetails(product) {
   const price = document.createElement("span");
   price.textContent = product.price + " ₾";
 
-  info.append(name, desc, features, price);
+  const btn = document.createElement("button");
+  btn.textContent = "Add To Cart";
+
+  info.append(name, desc, features, price, btn);
   detailsContainer.append(img, info);
 
   const ingredients = document.createElement("ul");
