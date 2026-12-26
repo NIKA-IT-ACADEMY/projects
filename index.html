@@ -11,9 +11,43 @@
     <div class="wrapper">
       <header></header>
       <main>
+        <aside>
+          <form class="filterForm">
+            <!-- search filter -->
+            <input type="search" id="searchId" />
+
+            <!-- Category filter -->
+            <select id="categoryId">
+              <option value="">All Category</option>
+            </select>
+            <!-- rating filter -->
+            <select id="rateId">
+              <option value="">default</option>
+              <option value="5">Min.Rating(5)</option>
+              <option value="4">Min.Rating(4)</option>
+              <option value="3">Min.Rating(3)</option>
+              <option value="2">Min.Rating(2)</option>
+            </select>
+
+            <!-- veg filter -->
+            <div>
+              <input type="checkbox" id="vegId" />
+              <label for="vegId">ვეგეტარიანული</label>
+            </div>
+
+            <!-- buttons -->
+            <button id="resetBtn" type="button">reset</button>
+            <button>ძიება</button>
+          </form>
+        </aside>
         <section class="menu">
           <h1>MENU</h1>
           <div class="products-list"></div>
+          <div class="pages">
+            <button class="prevBtn">Previous</button>
+            <span class="pageNumber">1</span>
+            <button class="nextBtn">Next</button>
+          </div>
         </section>
       </main>
       <footer></footer>

@@ -1,17 +1,56 @@
 import { getData } from "./api.js";
 
+// სელექტორები
+
 const productsList = document.querySelector(".products-list");
 
+// pagination სელექტორები
+const prevBtn = document.querySelector(".prevBtn");
+const nextBtn = document.querySelector(".nextBtn");
+const pageNumber = document.querySelector(".pageNumber");
+
+// filter სელექტორები
+const filterForm = document.querySelector(".filterForm");
+const searchInput = document.querySelector("#searchId");
+const resetBtn = document.querySelector("#resetBtn");
+const rateId = document.querySelector("#rateId");
+const vegId = document.querySelector("#vegId");
+const categoryId = document.querySelector("#categoryId");
+
+let page = 1;
+
 async function getProducts() {
+  let url = `https://restaurantapi.stepacademy.ge/api/products/filter?Page=${page}`;
+
+  if (searchInput.value) url += `&Query=${searchInput.value}`;
+  if (categoryId.value) url += `&CategoryId=${categoryId.value}`;
+  if (rateId.value) url += `&Rate=${rateId.value}`;
+  if (vegId.checked) url += `&Vegetarian=true`;
+
+  const data = await getData(url);
+  showProducts(data.data.products);
+
+  // გვერდებზე გადასვლის ფუნქციონალი
+  prevBtn.disabled = page === 1;
+  nextBtn.disabled = !data.data.hasMore;
+  pageNumber.textContent = page;
+}
+
+async function getCategories() {
   const data = await getData(
-    "https://restaurantapi.stepacademy.ge/api/products",
+    "https://restaurantapi.stepacademy.ge/api/categories",
   );
 
-  console.log(data);
-  showProducts(data.data.products);
+  data.data.forEach((el) => {
+    const option = document.createElement("option");
+    option.textContent = el.name;
+    option.value = el.id;
+    categoryId.append(option);
+  });
 }
 
 function showProducts(arr) {
+  productsList.replaceChildren();
   arr.forEach((el) => {
     const card = document.createElement("div");
     card.classList.add("card");
@@ -38,4 +77,26 @@ function showProducts(arr) {
   });
 }
 
+prevBtn.addEventListener("click", () => {
+  page--;
+  getProducts();
+});
+
+nextBtn.addEventListener("click", () => {
+  page++;
+  getProducts();
+});
+
+filterForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  page = 1;
+  getProducts();
+});
+
+resetBtn.addEventListener("click", () => {
+  filterForm.reset();
+  page = 1;
+  getProducts();
+});
+getCategories();
 getProducts();
