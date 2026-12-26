@@ -68,7 +68,6 @@ footer {
 
 .card button,
 .info button {
-  
   width: 120px;
   height: 30px;
   background-image: linear-gradient(
@@ -240,15 +239,14 @@ footer {
 }
 
 .pages span {
- font-weight: 700;
- font-size: 1.5rem;
+  font-weight: 700;
+  font-size: 1.5rem;
   height: 30px;
   width: 30px;
   display: flex;
   justify-content: center;
   align-items: center;
 }
-
 
 aside {
   display: flex;
@@ -270,7 +268,9 @@ aside form {
   gap: 10px;
 }
 
-aside select, aside button, aside input {
+aside select,
+aside button,
+aside input {
   height: 30px;
   width: 100%;
 }
@@ -281,7 +281,6 @@ aside div {
   align-items: center;
   gap: 10px;
 }
-
 
 .sign {
   min-height: 100dvh;
@@ -301,6 +300,10 @@ aside div {
   gap: 1rem;
   padding: 1rem;
   margin: 1rem;
+}
+
+.sign form[hidden] {
+  display: none;
 }
 
 .sign input {
