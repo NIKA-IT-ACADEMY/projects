@@ -8,17 +8,24 @@
     <script type="module" src="singup.js"></script>
   </head>
   <body>
-    { "firstName": "string", "lastName": "string", "email": "string",
-    "password": "string" }
     <section class="sign">
-      <form class="registerForm">
-        <h2>Register</h2>
-        <input type="text" id="firstName" placeholder="First Name">
-        <input type="text" id="lastName" placeholder="Last Name">
-        <input type="email" id="email" placeholder="Email">
-        <input type="password" id="password" placeholder="Password">
-        <button>დადასტურება</button>
-      </form>
+      <div class="registerBox">
+        <form class="registerForm">
+          <h1>Register</h1>
+          <input type="text" id="firstName" placeholder="First Name" />
+          <input type="text" id="lastName" placeholder="Last Name" />
+          <input type="email" id="email" placeholder="Email" />
+          <input type="password" id="password" placeholder="Password" />
+          <button>რეგისტრაცია</button>
+        </form>
+      </div>
+      <div class="verifyBox" hidden>
+        <h1>Verify</h1>
+        <form class="verifyForm">
+          <input type="text" placeholder="code" class="code" />
+          <button>დადასტურება</button>
+        </form>
+      </div>
       <p class="message"></p>
     </section>
   </body>

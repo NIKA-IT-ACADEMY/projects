@@ -321,3 +321,7 @@ aside div {
   font-weight: 700;
   color: red;
 }
+
+.sign h1 {
+  text-align: center;
+}
