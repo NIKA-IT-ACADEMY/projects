@@ -3,6 +3,9 @@ import { getData } from "./api.js";
 // სელექტორები
 
 const productsList = document.querySelector(".products-list");
+const guestLink = document.querySelector(".guestLink");
+const loggedIn = document.querySelector(".loggedIn");
+const logoutBtn = document.querySelector(".logoutBtn");
 
 // pagination სელექტორები
 const prevBtn = document.querySelector(".prevBtn");
@@ -18,6 +21,16 @@ const vegId = document.querySelector("#vegId");
 const categoryId = document.querySelector("#categoryId");
 
 let page = 1;
+
+function checkUser() {
+  if (localStorage.getItem("accessToken")) {
+    guestLink.hidden = true;
+    loggedIn.hidden = false;
+  } else {
+    guestLink.hidden = false;
+    loggedIn.hidden = true;
+  }
+}
 
 async function getProducts() {
   let url = `https://restaurantapi.stepacademy.ge/api/products/filter?Page=${page}`;
@@ -98,5 +111,12 @@ resetBtn.addEventListener("click", () => {
   page = 1;
   getProducts();
 });
+
+logoutBtn.addEventListener("click", () => {
+  localStorage.clear();
+  checkUser();
+});
+
+checkUser();
 getCategories();
 getProducts();
