@@ -1,4 +1,5 @@
 import { getData } from "./api.js";
+const API_KEY = "412a974b-8151-4485-98cf-b4f33289da6c";
 
 // სელექტორები
 
@@ -29,6 +30,38 @@ function checkUser() {
   } else {
     guestLink.hidden = false;
     loggedIn.hidden = true;
+  }
+}
+
+async function addToCart(productId, btn) {
+  let token = localStorage.getItem("accessToken");
+
+  if (!token) {
+    window.location.href = "signin.html";
+    return;
+  }
+
+  try {
+    const resp = await fetch(
+      "https://restaurantapi.stepacademy.ge/api/cart/add-to-cart",
+      {
+        method: "POST",
+        headers: {
+          "X-STEP-KEY": API_KEY,
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ productId: productId, quantity: 1 }),
+      },
+    );
+
+    if (!resp.ok) {
+      throw new Error("error");
+    }
+    btn.textContent = "დაემატა";
+  } catch (error) {
+    console.log(error);
+    btn.textContent = "ვერ დაემატა";
   }
 }
 
@@ -83,6 +116,7 @@ function showProducts(arr) {
 
     const btn = document.createElement("button");
     btn.textContent = "Add To Cart";
+    btn.addEventListener("click", () => addToCart(el.id, btn));
 
     card.append(img, title, desc, price, btn);
 
